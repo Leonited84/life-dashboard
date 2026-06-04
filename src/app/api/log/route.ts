@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+const API_SECRET = process.env.BOT_API_SECRET || 'placeholder';
 
-const API_SECRET = process.env.BOT_API_SECRET!;
+function getAdminClient() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co',
+    process.env.SUPABASE_SERVICE_ROLE_KEY || 'placeholder'
+  );
+}
 
 export async function POST(req: NextRequest) {
   const authHeader = req.headers.get('authorization');
@@ -30,7 +32,7 @@ export async function POST(req: NextRequest) {
     highlights: highlights ?? null,
   };
 
-  const { data, error } = await supabase
+  const { data, error } = await getAdminClient()
     .from('daily_logs')
     .upsert(entry, { onConflict: 'date' })
     .select()
@@ -54,7 +56,7 @@ export async function GET(req: NextRequest) {
   const startDate = searchParams.get('start');
   const endDate = searchParams.get('end');
 
-  let query = supabase
+  let query = getAdminClient()
     .from('daily_logs')
     .select('*')
     .order('date', { ascending: false })
