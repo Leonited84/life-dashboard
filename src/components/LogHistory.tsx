@@ -44,7 +44,7 @@ export default function LogHistory({ refreshKey }: { refreshKey?: number }) {
             <div className="flex gap-2 text-xs text-gray-500">
               {log.mood != null && <span>mood {log.mood}/10 {moodEmoji(log.mood)}</span>}
               {log.energy != null && <span>energy {log.energy}/10</span>}
-              {log.tasks_done != null && <span>{log.tasks_done} tasks</span>}
+              {log.tasks_completed != null && <span>{log.tasks_completed} tasks</span>}
             </div>
           </div>
           <p className="text-sm whitespace-pre-wrap">{log.text}</p>

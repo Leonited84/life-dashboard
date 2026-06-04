@@ -24,7 +24,7 @@ export default function LogEntryForm({ onSuccess }: { onSuccess?: () => void }) 
         text: text.trim(),
         mood: mood ? parseInt(mood) : undefined,
         energy: energy ? parseInt(energy) : undefined,
-        tasks_done: tasksDone ? parseInt(tasksDone) : undefined,
+        tasks_completed: tasksDone ? parseInt(tasksDone) : undefined,
         highlights: highlights.trim() || undefined,
       });
       setSaved(true);

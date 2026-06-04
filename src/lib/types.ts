@@ -4,7 +4,7 @@ export interface DailyLog {
   text: string;
   mood?: number;
   energy?: number;
-  tasks_done?: number;
+  tasks_completed?: number;
   highlights?: string;
   created_at?: string;
 }

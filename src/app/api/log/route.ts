@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     text,
     mood: mood ?? null,
     energy: energy ?? null,
-    tasks_done: tasks_done ?? null,
+    tasks_completed: tasks_done ?? null,
     highlights: highlights ?? null,
   };
 

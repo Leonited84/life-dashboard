@@ -21,7 +21,7 @@ export default function StatsOverview() {
     ? (logs.filter(l => l.energy).reduce((s, l) => s + (l.energy || 0), 0) / logs.filter(l => l.energy).length).toFixed(1)
     : '—';
 
-  const totalTasks = logs.reduce((s, l) => s + (l.tasks_done || 0), 0);
+  const totalTasks = logs.reduce((s, l) => s + (l.tasks_completed || 0), 0);
 
   function calcStreak(logs: DailyLog[]): number {
     if (!logs.length) return 0;
